@@ -1,54 +1,69 @@
 
 
 
-// function creates each drumpad button when called
-function createDrums(name, file, key) {
+// class definition for the drums
+class Drums {
 
-  // creates variable for the input sound file sets volume to half for the sake of your ears
-  const sound = new Howl({
-    src: file,
-    volume : 0.5
-  })
+  // class constructor taking 3 inputs in its parameters
+  constructor(name, file, key) {
 
-  // creates button element/variable
-  const button = document.createElement("button");
+    // declares properties for the class using the 3 inputted variables from object declarations
+    this.name = name;
+    this.key = key;
+    this.sound = new Howl({
+      src: file,
+      volume : 0.5
+    })
 
-  // setting the size of the button as well as a label
-  button.textContent = name + " " + key;
-  button.style.width = "200px";
-  button.style.height = "200px";
-  button.style.margin = "5px";
+    // creates button element/variable property
+    this.button = document.createElement("button");
 
-  // appends the button to the body of the page
-  document.body.append(button);
+    // calls the createButton method
+    this.createButton();
+  }
 
-  // creates an event for when the button is pressed
-  button.addEventListener("click", function() {
+  // method that plays the sound file
+  playSound() {
+    this.sound.play();
+  }
 
-    // plays the sound corresponding to the button clicked by calling playSound function
-    playSound(sound);
-  });
+  // method that creates a button
+  createButton() {
+
+    // setting the size of the button as well as a label
+    this.button.textContent = this.name + " " + this.key;
+    this.button.style.width = "200px";
+    this.button.style.height = "200px";
+    this.button.style.margin = "5px";
+
+    // appends the button to the body of the page
+    document.body.append(this.button);
+
+    // creates an event for when the button is clicked 
+    this.button.addEventListener("click", () => {
+
+      // plays the sound corresponding to the button clicked by calling playSound method
+      this.playSound();
+    });
   
-  // creates an event that runs when a key a button is using is pressed
-  document.addEventListener("keydown", function(event){
-    
-    // checks that the key pressed is actually one of the keys for each button (q w e r or a)
-    if (event.key === key) {
+  
+    // creates an event that runs when a key a button is using is pressed
+    document.addEventListener("keydown", (event) => {
+      
+      // checks that the key pressed is actually one of the keys for each button (q w e r or a)
+      if (event.key === this.key) {
 
-      //plays the corresponding sound by calling playSound function
-      playSound(sound)
-    }
-  })
+        // plays the corresponding sound by calling playSound method
+        this.playSound()
+      }
+    });
+  }
 }
 
-// function that takes the inputted sound and plays it
-function playSound(sound) {
-  sound.play();
-}
 
-// function calls to create each button when script is run
-createDrums("Kick", "kick.wav", "q")
-createDrums("Snare", "snare.wav", "w")
-createDrums("Open Hat", "hihat_open.wav", "e")
-createDrums("Closed Hat", "hihat_closed.wav", "r")
-createDrums("Clap", "clap.wav", "a")
+// creates objects using the Drums class
+const kick = new Drums("Kick", "kick.wav", "q");
+const snare = new Drums("Snare", "snare.wav", "w");
+const openHat = new Drums("Open Hat", "hihat_open.wav", "e");
+const closedHat = new Drums("Closed Hat", "hihat_closed.wav", "r");
+const clap = new Drums("Clap", "clap.wav", "a");
